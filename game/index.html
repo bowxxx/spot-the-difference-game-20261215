@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Mirror Archive — a spot-the-difference mystery</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span></div>
+      <div>
+        <h1>THE MIRROR ARCHIVE</h1>
+        <p class="tagline">Five rooms. Two copies of each. Someone has been editing reality.</p>
+      </div>
+    </div>
+    <div class="hud" role="status" aria-label="Game status">
+      <div class="hud-box"><span class="hud-label">Room</span><span class="hud-value" id="hud-room">1 / 5</span></div>
+      <div class="hud-box accent"><span class="hud-label">Differences left</span><span class="hud-value" id="hud-left">7</span></div>
+      <div class="hud-box"><span class="hud-label">Found</span><span class="hud-value" id="hud-found">0</span></div>
+      <div class="hud-box"><span class="hud-label">Time</span><span class="hud-value" id="hud-time">0:00</span></div>
+      <div class="hud-box"><span class="hud-label">Score</span><span class="hud-value" id="hud-score">0</span></div>
+      <div class="hud-box"><span class="hud-label">Mistakes</span><span class="hud-value hearts" id="hud-hearts">♥♥♥</span></div>
+    </div>
+  </header>
+
+  <div id="room-banner">
+    <div>
+      <h2 id="room-name">Room I — Dawn Harbor Market</h2>
+      <p id="room-story">The fishmonger's ledger says the harbor looked exactly like this at sunrise. The mirror copy disagrees in seven places.</p>
+    </div>
+    <div id="progress-wrap" aria-hidden="true">
+      <div id="progress-track"><div id="progress-fill"></div></div>
+      <div id="progress-pips"></div>
+    </div>
+  </div>
+
+  <main id="stage">
+    <figure class="panel" id="panel-left">
+      <figcaption><span class="panel-tag">ORIGINAL</span><span class="panel-sub">as the archive recorded it</span></figcaption>
+      <div class="canvas-wrap">
+        <canvas id="cv-left" width="760" height="560" tabindex="0" aria-label="Original picture. Click a difference, or move the crosshair with arrow keys and press Enter."></canvas>
+        <div class="lens" id="lens-left" aria-hidden="true"></div>
+      </div>
+    </figure>
+    <div id="divider" aria-hidden="true"><span>≠</span></div>
+    <figure class="panel" id="panel-right">
+      <figcaption><span class="panel-tag mirror">MIRROR COPY</span><span class="panel-sub">as someone quietly rewrote it</span></figcaption>
+      <div class="canvas-wrap">
+        <canvas id="cv-right" width="760" height="560" tabindex="0" aria-label="Mirror copy picture. Click a difference, or move the crosshair with arrow keys and press Enter."></canvas>
+        <div class="lens" id="lens-right" aria-hidden="true"></div>
+      </div>
+    </figure>
+  </main>
+
+  <div id="controls">
+    <button id="btn-hint" type="button">🔍 Hint <span id="hint-count">(3)</span></button>
+    <button id="btn-lens" type="button" aria-pressed="false">◎ Twin lens: off</button>
+    <button id="btn-restart" type="button">↺ Restart room</button>
+    <button id="btn-rooms" type="button">▦ Rooms</button>
+    <button id="btn-sound" type="button" aria-pressed="true">♪ Sound: on</button>
+    <button id="btn-help" type="button">? How to play</button>
+    <p id="message" role="status" aria-live="polite">Click anything that differs between the two pictures — on either side.</p>
+  </div>
+
+  <footer>
+    <span>Keyboard: arrows / WASD move the crosshair · Enter or Space marks · Tab switches picture · H hint · L lens · M mute</span>
+    <span class="foot-right">Every picture is drawn live by the game's own code — no image files, no network.</span>
+  </footer>
+</div>
+
+<div id="overlay" hidden>
+  <div id="overlay-card" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+    <h2 id="overlay-title">Room restored</h2>
+    <div id="overlay-body"></div>
+    <div id="overlay-actions"></div>
+  </div>
+</div>
+
+<script src="src/audio.js"></script>
+<script src="src/art.js"></script>
+<script src="src/scenes.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>
